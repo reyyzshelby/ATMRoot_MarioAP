@@ -67,31 +67,118 @@ Setiap setor/tarik/transfer memakai parameterized SQL serta transaksi SQLite `BE
 
 Jika file database lama masih memakai skema awal, `initialize_database()` memigrasikan tabel `transaksi` tanpa menghapus riwayat. Untuk memulai dari nol, hapus `atm_root_idn.db` (backup `atm_root_idn.db.bak` boleh dipertahankan).
 
-## Menjalankan di VS Code / Windows
+## Cara Menjalankan Project
 
-Buka folder proyek di VS Code, lalu buka Terminal (PowerShell) pada folder tersebut:
+Project ini dibuat untuk memenuhi tugas mata kuliah **Pemrograman Python**. Aplikasi dapat dijalankan dalam dua mode, yaitu aplikasi terminal (CLI) dan aplikasi desktop (GUI) menggunakan Tkinter.
+
+### 1. Persyaratan
+
+Pastikan perangkat sudah memiliki:
+
+- **Python 3.8 atau lebih baru**.
+- **Tkinter**, khusus jika ingin menjalankan aplikasi desktop. Pada instalasi Python Windows dari python.org, Tkinter biasanya sudah tersedia.
+- **Git**, jika ingin mengunduh project menggunakan perintah `git clone`.
+
+Project ini hanya menggunakan pustaka bawaan Python, sehingga **tidak perlu menjalankan `pip install` dan tidak membutuhkan `requirements.txt`**.
+
+Periksa instalasi Python melalui terminal:
+
+```bash
+python --version
+```
+
+Jika perintah `python` tidak dikenali di Windows, coba:
 
 ```powershell
-python --version
+py --version
+```
+
+### 2. Download Project
+
+Ada dua cara untuk mendapatkan project ini.
+
+**Cara A: Clone menggunakan Git**
+
+Buka Terminal, PowerShell, atau terminal VS Code, lalu jalankan:
+
+```bash
+git clone https://github.com/reyyzshelby/ATMRoot_MarioAP.git
+cd ATMRoot_MarioAP
+```
+
+**Cara B: Download ZIP**
+
+1. Buka repository [ATMRoot_MarioAP](https://github.com/reyyzshelby/ATMRoot_MarioAP).
+2. Klik tombol **Code**, lalu pilih **Download ZIP**.
+3. Ekstrak file ZIP.
+4. Buka folder hasil ekstraksi melalui VS Code atau terminal.
+
+### 3. Jalankan Aplikasi
+
+Pastikan terminal sudah berada di folder utama project, yaitu folder yang berisi file `atm_terminal.py` dan `atm_gui.py`.
+
+**A. Aplikasi Terminal (CLI)**
+
+Jalankan perintah berikut:
+
+```bash
 python atm_terminal.py
 ```
 
-Untuk GUI, tutup atau biarkan terminal tetap berjalan dan jalankan:
+Aplikasi ATM akan berjalan melalui terminal. Ikuti instruksi dan pilihan menu yang ditampilkan.
+
+Jika menggunakan launcher Python Windows, perintah berikut juga dapat digunakan:
 
 ```powershell
+py atm_terminal.py
+```
+
+**B. Aplikasi Desktop (GUI)**
+
+Untuk menjalankan aplikasi dengan tampilan desktop Tkinter:
+
+```bash
 python atm_gui.py
 ```
 
-Kedua aplikasi memakai file database yang sama. Pastikan perintah `python` mengarah ke instalasi Python yang memiliki Tkinter.
+Atau pada Windows:
 
-**Akun demo:**
+```powershell
+py atm_gui.py
+```
 
-| Nama | Rekening | PIN  | Saldo awal  |
-|------|----------|------|-------------|
+Jendela aplikasi ATM ROOT IDN akan terbuka. Pastikan instalasi Python yang digunakan sudah menyertakan Tkinter.
+
+> **Catatan:** Aplikasi CLI dan GUI menggunakan database SQLite yang sama, yaitu `atm_root_idn.db`. Menjalankan salah satu aplikasi tidak membuat database terpisah. Data rekening dan transaksi akan tetap tersimpan ketika aplikasi ditutup, lalu dibuka kembali.
+
+### 4. Akun Demo
+
+Gunakan salah satu akun berikut untuk mencoba aplikasi:
+
+| Nama | Nomor Rekening | PIN | Saldo Awal |
+|------|----------------|-----|------------|
 | Andi | `123456` | `1234` | Rp1.200.000 |
-| Budi | `654321` | `4321` | Rp500.000  |
+| Budi | `654321` | `4321` | Rp500.000 |
 
-Saldo tidak di-reset ketika aplikasi dibuka lagi. Rekening baru dibuat lewat tombol **Buka rekening baru** di GUI atau dengan mengetik `0` pada prompt nomor rekening di terminal; saldo awalnya Rp0.
+Saldo akun demo tidak di-reset setiap kali aplikasi dijalankan. Untuk mencoba fitur transfer, gunakan rekening Budi sebagai rekening tujuan ketika login menggunakan akun Andi, atau sebaliknya.
+
+Pengguna juga dapat membuat rekening baru melalui tombol **Buka rekening baru** pada GUI atau dengan memasukkan `0` pada prompt nomor rekening di aplikasi terminal. Rekening baru memiliki saldo awal Rp0.
+
+### 5. Menjalankan Pengujian Otomatis
+
+Project ini menyediakan unit test untuk memeriksa fungsi database dan utilitas. Jalankan perintah berikut dari folder utama project:
+
+```bash
+python -m unittest discover -s tests -t . -v
+```
+
+Jika menggunakan launcher Python Windows:
+
+```powershell
+py -m unittest discover -s tests -t . -v
+```
+
+Pengujian menggunakan database sementara sehingga tidak mengubah database utama `atm_root_idn.db`.
 
 ## Alur antarmuka desktop
 
@@ -139,5 +226,4 @@ Variabel menyimpan teks rekening, pilihan, dan nominal integer; `input`/`print` 
 ## Keterbatasan
 
 Ini simulator pendidikan, bukan sistem perbankan produksi. PIN demo diketahui umum; hash PIN tidak menggantikan kontrol akses sistem operasi, enkripsi database, audit keamanan, atau perlindungan jaringan. Tidak ada pemulihan PIN, verifikasi identitas, atau enkripsi database. Penguncian login hanya berlaku selama sesi aplikasi; auto-logout hanya diterapkan di GUI. Database lokal cocok untuk satu mesin, bukan untuk banyak pengguna atau akses jaringan.
-#   A T M R o o t _ M a r i o A P  
- 
+#
